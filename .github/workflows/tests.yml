@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   generate-cask:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Generate homebrew/cask data, pages and API
     runs-on: macos-latest
     timeout-minutes: 20
@@ -50,7 +50,7 @@ jobs:
           retention-days: 1
 
   generate-core:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Generate homebrew/core data, pages and API
     runs-on: macos-latest
     timeout-minutes: 20
@@ -58,6 +58,8 @@ jobs:
       contents: read
     env:
       HOMEBREW_DEVELOPER: 1
+      HOMEBREW_BREW_GIT_REMOTE: https://github.com/intlbrew/brew
+      HOMEBREW_CORE_GIT_REMOTE: https://github.com/intlbrew/homebrew-core
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -87,7 +89,7 @@ jobs:
           retention-days: 1
 
   generate-feeds:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Generate ${{ matrix.package }} feeds
     runs-on: macos-latest
     timeout-minutes: 20
@@ -103,6 +105,7 @@ jobs:
             tap: cask
     env:
       HOMEBREW_DEVELOPER: 1
+      HOMEBREW_CORE_GIT_REMOTE: https://github.com/intlbrew/homebrew-core
       PACKAGE: ${{ matrix.package }}
       TAP: ${{ matrix.tap }}
     steps:
@@ -170,7 +173,7 @@ jobs:
           retention-days: 1
 
   generate-internal:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Generate internal API data
     runs-on: macos-latest
     timeout-minutes: 20
@@ -178,6 +181,8 @@ jobs:
       contents: read
     env:
       HOMEBREW_DEVELOPER: 1
+      HOMEBREW_BREW_GIT_REMOTE: https://github.com/intlbrew/brew
+      HOMEBREW_CORE_GIT_REMOTE: https://github.com/intlbrew/homebrew-core
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -249,7 +254,7 @@ jobs:
           retention-days: 1
 
   generate-advisories:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Generate advisory API data
     runs-on: macos-latest
     timeout-minutes: 20
@@ -329,7 +334,7 @@ jobs:
           retention-days: 1
 
   generate-analytics:
-    if: startsWith( github.repository, 'Homebrew/' )
+    if: startsWith( github.repository, 'intlbrew/' )
     name: Restore analytics data
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -438,7 +443,7 @@ jobs:
   deploy:
     needs: build
     if: >-
-      github.repository == 'Homebrew/formulae.brew.sh' &&
+      github.repository == 'intlbrew/formulae.brew.sh' &&
       github.ref == 'refs/heads/main' &&
       contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name)
     permissions:
@@ -488,6 +493,7 @@ jobs:
           tar --extract --file unsigned-site/artifact.tar --directory _site
 
       - name: Sign and verify API
+        if: ${{ secrets.JWS_HOMEBREW_1 != '' }}
         env:
           JWS_SIGNING_KEY_ID: homebrew-1
           JWS_SIGNING_KEY: ${{ secrets.JWS_HOMEBREW_1 }}

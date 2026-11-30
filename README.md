@@ -1,8 +1,15 @@
-# Homebrew Formulae
+# IntelBrew Formulae
 
-[Homebrew Formulae](https://formulae.brew.sh) is an online package browser for [Homebrew](https://brew.sh).
+> [!WARNING]
+> **Unofficial macOS x86-64 Port / Fork**
+>
+> This is **IntelBrew Formulae** (`intlbrew/formulae.brew.sh`), an **unofficial community fork** of [`Homebrew/formulae.brew.sh`](https://github.com/Homebrew/formulae.brew.sh) maintained for the [IntelBrew](https://github.com/intlbrew/brew) macOS `x86_64` port.
+>
+> - **Not affiliated with or supported by official Homebrew.** Do **not** file issues with upstream Homebrew; use [`intlbrew/formulae.brew.sh`](https://github.com/intlbrew/formulae.brew.sh/issues) instead.
 
-It displays all packages in the [Homebrew/homebrew-core](https://github.com/Homebrew/homebrew-core) and [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask). A [GitHub Action](https://github.com/Homebrew/formulae.brew.sh/blob/main/.github/workflows/tests.yml) is run periodically which pulls changes from each tap and deploys the site to GitHub Pages.
+[IntelBrew Formulae](https://intlbrew.github.io/formulae.brew.sh) is an online package browser for [IntelBrew](https://github.com/intlbrew/brew).
+
+It displays all packages in [intlbrew/homebrew-core](https://github.com/intlbrew/homebrew-core) and [Homebrew/homebrew-cask](https://github.com/Homebrew/homebrew-cask). A [GitHub Action](https://github.com/intlbrew/formulae.brew.sh/blob/main/.github/workflows/tests.yml) pulls changes from each tap and deploys the site to GitHub Pages.
 
 ## JSON API
 

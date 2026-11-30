@@ -32,8 +32,8 @@ RSpec.describe "Published package feeds" do
         expect(items.length).to eq(limit)
         expect(items.map { |item| item.at_xpath("guid").text }.uniq.length).to eq(limit)
         expect(items.map { |item| item.at_xpath("link").text }).to all(
-          start_with("https://formulae.brew.sh/#{package}/").or(
-            start_with("https://github.com/Homebrew/homebrew-#{(package == "formula") ? "core" : "cask"}/commit/"),
+          start_with("https://intlbrew.github.io/formulae.brew.sh/#{package}/").or(
+            start_with("https://github.com/#{(package == "formula") ? "intlbrew" : "Homebrew"}/homebrew-#{(package == "formula") ? "core" : "cask"}/commit/"),
           ),
         )
         items.each { |item| expect { Time.rfc2822(item.at_xpath("pubDate").text) }.not_to raise_error }

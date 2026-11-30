@@ -52,7 +52,7 @@ RSpec.describe "Package RSS rendering" do
           next unless removed
 
           expect(removed.at_xpath("link").text).to start_with(
-            "https://github.com/Homebrew/homebrew-#{(package == "formula") ? "core" : "cask"}/commit/",
+            "https://github.com/#{(package == "formula") ? "intlbrew" : "Homebrew"}/homebrew-#{(package == "formula") ? "core" : "cask"}/commit/",
           )
         end
       end

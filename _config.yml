@@ -1,6 +1,6 @@
-title: Homebrew Formulae
-description: Homebrew's package index
-url: https://formulae.brew.sh
+title: IntelBrew Formulae
+description: IntelBrew's package index (unofficial macOS x86-64 Homebrew fork)
+url: https://intlbrew.github.io/formulae.brew.sh
 
 exclude:
   - bin
@@ -46,8 +46,8 @@ taps:
   core:
     repository: core
     name: Homebrew/core
-    fullname: Homebrew/homebrew-core
-    remote: https://github.com/Homebrew/homebrew-core
+    fullname: intlbrew/homebrew-core
+    remote: https://github.com/intlbrew/homebrew-core
   cask:
     repository: cask
     name: Homebrew/cask
@@ -136,7 +136,7 @@ reasons:
 
 logo: https://brew.sh/assets/img/homebrew.svg
 
-forkme_nwo: Homebrew/formulae.brew.sh
+forkme_nwo: intlbrew/formulae.brew.sh
 
 twitter:
   username: MacHomebrew
